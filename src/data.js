@@ -299,7 +299,7 @@ export const PRODUCTS = [
     desc: { fr: ' longue tenue', en: ' long wear' },
     sizes: '50ml',
     price: 45,
-    images: ["images/perfum.jpeg" , "images/perfum_model.jpeg"],
+    images: ["images/perfum.jpeg", "images/perfum-model.jpeg"],
     art: { kind: 'liner', ...PINK },
   },
 
@@ -369,7 +369,7 @@ export const PRODUCTS = [
     price: 185,
     oldPrice: 218,
     images: ["images/box2red.jpeg"],
-    includes: [PACK_KITTY_ID, 'gloss-duo'],
+    includes: [PACK_KITTY_ID, 'gloss-cerise'],
     art: { kind: 'pack', ...ROSE },
   },
 

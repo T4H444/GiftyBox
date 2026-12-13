@@ -1003,17 +1003,17 @@ img {
   border-bottom: var(--border);
   background: var(--pink-pale);
 }
+.pack-card__art svg {
+  width: 100%;
+  height: 100%;
+}
+
 /* Photo réelle du pack : elle remplit le cadre comme les illustrations. */
 .pack-card__photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.pack-card__art svg {
-  width: 100%;
-  height: 100%;
 }
 
 .pack-card__save {
