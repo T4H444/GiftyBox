@@ -51,7 +51,7 @@ export const SHOP = {
   // Adresse complète du profil TikTok.
   tiktok: 'https://www.tiktok.com/@urfavorite_accessories',
   // Ville de la boutique.
-  city: 'Casablanca',
+  city: 'Fes',
   // Monnaie affichée après le prix.
   currency: 'DH',
   // Livraison gratuite : son coût est déjà compris dans les prix des produits.
@@ -114,7 +114,7 @@ export const PRODUCTS = [
     // Badge de la carte : 'new', 'best', ou rien du tout.
     tag: 'best',
     // Liste vide = illustration dessinée. Une photo = images: ["images/xxx.jpg"].
-    images: [],
+    images: ["images/119.jpeg", "images/119i.jpeg"],
     // Couleurs de l'illustration dessinée.
     art: { kind: 'mug', ...PINK },
   },
@@ -128,7 +128,7 @@ export const PRODUCTS = [
     sizes: '35 cl',
     price: 89,
     tag: 'new',
-    images: [],
+    images: ["images/119p.jpeg", "images/119pi.jpeg"],
     art: { kind: 'mug', ...BLUE },
   },
 
@@ -140,7 +140,7 @@ export const PRODUCTS = [
     desc: { fr: 'Avec couvercle anti-fuite', en: 'With spill-proof lid' },
     sizes: '40 cl',
     price: 95,
-    images: [],
+    images: ["images/120.jpeg", "images/120i.jpeg"],
     art: { kind: 'mug', ...CREAM },
   },
 
@@ -152,12 +152,12 @@ export const PRODUCTS = [
     desc: { fr: 'Deux mugs, un seul cadeau', en: 'Two mugs, one gift' },
     sizes: '2 × 25 cl',
     price: 139,
-    images: [],
+    images: ["images/120dh.jpeg", "images/120dhi.jpeg"],
     art: { kind: 'mug', ...LILAC },
   },
-
-  // Photo : images: ["images/mug-coquette.jpg"]  (ou images: [] pour l'illustration)
-  {
+/*
+  // Photo : images: ["images/mug-coquette.jpg"]  (ou images: [] pour l'illustration) 
+   {
     id: 'mug-coquette',
     category: 'mugs',
     name: { fr: 'Mug Nœud Coquette', en: 'Coquette Bow Mug' },
@@ -167,6 +167,7 @@ export const PRODUCTS = [
     images: [],
     art: { kind: 'mug', ...ROSE },
   },
+*/
 
   // ==================================================== ---- HELLO KITTY ----
 
@@ -179,7 +180,7 @@ export const PRODUCTS = [
     sizes: '18 cm',
     price: 129,
     tag: 'best',
-    images: [],
+    images: ["images/hellokittypink.jpeg"],
     art: { kind: 'kitty', ...PINK },
   },
 
@@ -191,10 +192,10 @@ export const PRODUCTS = [
     desc: { fr: 'Toute douce · rembourrage premium', en: 'Extra soft · premium filling' },
     sizes: '25 cm',
     price: 169,
-    images: [],
+    images: ["images/hellokittyred.jpeg"],
     art: { kind: 'kitty', ...LILAC },
   },
-
+/*
   // Photo : images: ["images/kitty-sac.jpg"]  (ou images: [] pour l'illustration)
   {
     id: 'kitty-sac',
@@ -207,7 +208,7 @@ export const PRODUCTS = [
     images: [],
     art: { kind: 'kitty', ...BLUE },
   },
-
+  */
   // =============================================== ---- BOULES À NEIGE ----
 
   // Photo : images: ["images/globe-hiver.jpg"]  (ou images: [] pour l'illustration)
@@ -219,7 +220,7 @@ export const PRODUCTS = [
     sizes: '10 cm',
     price: 119,
     tag: 'new',
-    images: [],
+    images: ["images/L120.jpeg", "images/l20.jpeg"],
     art: { kind: 'globe', ...BLUE },
   },
 
@@ -227,11 +228,11 @@ export const PRODUCTS = [
   {
     id: 'globe-coeur',
     category: 'globes',
-    name: { fr: 'Boule à Neige Cœur Neige', en: 'Snow Heart Globe' },
+    name: { fr: 'Boule à Neige F♥REVEER', en: 'Snow F♥REVER Globe' },
     desc: { fr: 'Paillettes roses · socle doré', en: 'Pink glitter · gold base' },
-    sizes: '9 cm',
+    sizes: 'Medium 9 cm',
     price: 99,
-    images: [],
+    images: ["images/M80.jpeg", "images/m80i.jpeg"],
     art: { kind: 'globe', ...PINK },
   },
 
@@ -239,77 +240,67 @@ export const PRODUCTS = [
   {
     id: 'globe-musicale',
     category: 'globes',
-    name: { fr: 'Boule à Neige Musicale Rêve Rose', en: 'Pink Dream Musical Globe' },
+    name: { fr: 'Boule à Neige Mariage', en: 'Pink Mariage Globe' },
     desc: { fr: 'Joue une mélodie · lumière douce', en: 'Plays a melody · soft light' },
-    sizes: '12 cm',
+    sizes: 'Medium 12 cm',
     price: 159,
     tag: 'best',
-    images: [],
+    images: ["images/M80p.jpeg", "images/m80pi.jpeg"],
     art: { kind: 'globe', ...CREAM },
   },
 
+ // Photo : images: ["images/globe-musicale.jpg"]  (ou images: [] pour l'illustration)
+  {
+    id: 'globe-n3ama',
+    category: 'globes',
+    name: { fr: 'Boule à Neige M♥GICAL L♥VE', en: 'Pink M♥GICAL L♥VE Globe' },
+    desc: { fr: 'Joue une mélodie · lumière douce', en: 'Plays a melody · soft light' },
+    sizes: 'Medium 12 cm',
+    price: 159,
+    tag: 'best',
+    images: ["images/M80pp.jpeg", "images/n3amai.jpeg"],
+    art: { kind: 'globe', ...CREAM },
+  },
+
+    // Photo : images: ["images/globe-musicale.jpg"]  (ou images: [] pour l'illustration)
+  {
+    id: 'globe-9tita',
+    category: 'globes',
+    name: { fr: 'Boule à Neige Kitty', en: 'Pink Kitty Globe' },
+    desc: { fr: 'Joue une mélodie · lumière douce', en: 'Plays a melody · soft light' },
+    sizes: 'Small  12 cm',
+    price: 159,
+    tag: 'best',
+    images: ["images/S50.jpeg", "images/s50i.jpeg"],
+    art: { kind: 'globe', ...CREAM },
+  },
+
+   
   // ========================================================== ---- MAKEUP ----
 
   // Photo : images: ["images/gloss-cerise.jpg"]  (ou images: [] pour l'illustration)
   {
     id: 'gloss-cerise',
     category: 'makeup',
-    name: { fr: 'Lip Gloss Cerise Brillante', en: 'Cherry Shine Lip Gloss' },
+    name: { fr: 'Lip Gloss Bella Rosa', en: 'Bella Rosa Lip Gloss' },
     desc: { fr: 'Non collant · fini miroir', en: 'Non-sticky · mirror finish' },
     sizes: '5 ml',
     price: 59,
     tag: 'best',
-    images: [],
+    images: ["images/lipPack.jpeg", "images/bella_rosa_2.jpeg", "images/bella_rosa_11.jpeg"],
     art: { kind: 'gloss', ...ROSE },
   },
 
   // Photo : images: ["images/liner-rose.jpg"]  (ou images: [] pour l'illustration)
   {
-    id: 'liner-rose',
+    id: 'parfum',
     category: 'makeup',
-    name: { fr: 'Lipliner Rose Biscuit', en: 'Biscuit Rose Lipliner' },
-    desc: { fr: 'Texture crème · longue tenue', en: 'Creamy texture · long wear' },
-    sizes: '1,2 g',
+    name: { fr: 'Parfum ', en: 'Perfum' },
+    desc: { fr: ' longue tenue', en: ' long wear' },
+    sizes: '50ml',
     price: 45,
-    images: [],
+    images: ["images/perfum.jpeg" , "images/perfum_model.jpeg"],
     art: { kind: 'liner', ...PINK },
-  },
-
-  // Photo : images: ["images/palette-glow.jpg"]  (ou images: [] pour l'illustration)
-  {
-    id: 'palette-glow',
-    category: 'makeup',
-    name: { fr: 'Mini Palette Kitty Glow', en: 'Kitty Glow Mini Palette' },
-    desc: { fr: '6 teintes nude & rose', en: '6 nude & pink shades' },
-    sizes: '6 teintes',
-    price: 69,
-    tag: 'new',
-    images: [],
-    art: { kind: 'palette', ...LILAC },
-  },
-
-  // Photo : images: ["images/miroir-poche.jpg"]  (ou images: [] pour l'illustration)
-  {
-    id: 'miroir-poche',
-    category: 'makeup',
-    name: { fr: 'Miroir de Poche Pocket Glow', en: 'Pocket Glow Mirror' },
-    desc: { fr: 'Miroir LED · format sac', en: 'LED mirror · purse size' },
-    sizes: '7 cm',
-    price: 79,
-    images: [],
-    art: { kind: 'makeup', ...MINT },
-  },
-
-  // Photo : images: ["images/gloss-duo.jpg"]  (ou images: [] pour l'illustration)
-  {
-    id: 'gloss-duo',
-    category: 'makeup',
-    name: { fr: 'Duo Gloss Vanille & Fraise', en: 'Vanilla & Strawberry Gloss Duo' },
-    desc: { fr: 'Deux finis · odeur sucrée', en: 'Two finishes · sweet scent' },
-    sizes: '2 × 3 ml',
-    price: 89,
-    images: [],
-    art: { kind: 'gloss', ...CREAM },
   },
 
   // ========================================================== ---- CHAÎNES ----
@@ -354,13 +345,13 @@ export const PRODUCTS = [
   {
     id: 'pack-duo',
     category: 'packs',
-    name: { fr: 'Pack GiftyBox — Hello Kitty + Mug', en: 'GiftyBox bundle — Hello Kitty + Mug' },
-    desc: { fr: 'La figurine + le mug cœur', en: 'The figure + the heart mug' },
+    name: { fr: 'Pack GiftyBox — Hello Kitty + Parfum', en: 'GiftyBox bundle — Hello Kitty +Perfum' },
+    desc: { fr: 'La figurine + Parfum', en: 'The figure + Perfum' },
     sizes: '2 articles',
     price: 175,
     oldPrice: 208,
     tag: 'best',
-    images: [],
+    images: ["images/box1snow.jpeg"],
     includes: [PACK_KITTY_ID, 'mug-framboise'],
     art: { kind: 'pack', ...PINK },
   },
@@ -370,14 +361,14 @@ export const PRODUCTS = [
     id: 'pack-gloss',
     category: 'packs',
     name: {
-      fr: 'Pack GiftyBox — Hello Kitty + Gloss Set',
-      en: 'GiftyBox bundle — Hello Kitty + Gloss Set',
+      fr: 'Pack GiftyBox — Hello Kitty + Bella Rossa Gloss Set +Mug ',
+      en: 'GiftyBox bundle — Hello Kitty + Bella Rossa Gloss Set + Mug ',
     },
     desc: { fr: 'La figurine + le duo de gloss', en: 'The figure + the gloss duo' },
     sizes: '2 articles',
     price: 185,
     oldPrice: 218,
-    images: [],
+    images: ["images/box2snow.jpeg"],
     includes: [PACK_KITTY_ID, 'gloss-duo'],
     art: { kind: 'pack', ...ROSE },
   },
@@ -395,7 +386,7 @@ export const PRODUCTS = [
     price: 210,
     oldPrice: 248,
     tag: 'new',
-    images: [],
+    images: ["images/box3snow.jpeg"],
     includes: [PACK_KITTY_ID, 'globe-hiver'],
     art: { kind: 'pack', ...BLUE },
   },
