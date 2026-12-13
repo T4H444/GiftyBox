@@ -287,7 +287,7 @@ export const PRODUCTS = [
     sizes: '5 ml',
     price: 59,
     tag: 'best',
-    images: ["images/replace.jpeg", "images/bella_rosa_2.jpeg", "images/bella_rosa_11.jpeg"],
+    images: ["images/replace.jpeg", "images/bella_rosa_11.jpeg"],
     art: { kind: 'gloss', ...ROSE },
   },
 
