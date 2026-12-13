@@ -480,7 +480,7 @@ export function initHero3D({ canvas, stage, fallback, hero }) {
   }
 
   function fade(p) {
-    const out = smoothstep(0.02, 0.82, p);
+    const out = 0;
     canvas.style.opacity = String(1 - out);
     const y = baseY + out * 2.1;
     const scale = 1 - out * 0.42;
