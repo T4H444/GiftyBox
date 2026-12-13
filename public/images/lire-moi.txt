@@ -1,0 +1,31 @@
+GIFTYBOX — DOSSIER DES PHOTOS
+=============================
+
+Mets ici les photos des produits (fichiers .jpg, .png ou .webp).
+Ce dossier s'appelle public/images/ : c'est le bon endroit pour que les photos
+fonctionnent aussi après « npm run build ».
+
+COMMENT AJOUTER UNE PHOTO
+-------------------------
+
+1. Copie ta photo dans ce dossier, par exemple :
+   public/images/mug-framboise.jpg
+
+2. Ouvre le fichier src/data.js et trouve le produit.
+   Remplace la ligne :
+       image: null,
+   par :
+       image: "images/mug-framboise.jpg",
+
+3. Enregistre. La photo remplace l'illustration dessinée.
+
+BON A SAVOIR
+------------
+
+- Le chemin commence toujours par « images/ ».
+  N'écris jamais « public/images/ » dans le code.
+- Le nom du fichier doit être exactement le même que dans le code,
+  minuscules et sans espaces de préférence (utilise des tirets).
+- Format conseillé : carré, 800 x 800 pixels, moins de 300 Ko.
+- Pour revenir à l'illustration dessinée, remets :
+       image: null,

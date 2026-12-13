@@ -1,0 +1,491 @@
+<!doctype html>
+<!-- ============================================================================
+     GIFTYBOX — PAGE PRINCIPALE (index.html)
+     ----------------------------------------------------------------------------
+     Ce fichier contient le squelette de la page : menu, hero, boutique, packs,
+     formulaire de commande, panier et pied de page.
+
+     Où changer quoi :
+     - les TEXTES visibles sont remplacés automatiquement par src/i18n.js
+       (cherche data-i18n="..." pour savoir à quelle clé appartient un texte) ;
+     - les PRODUITS et les PRIX sont dans src/data.js ;
+     - les COULEURS et les espacements sont dans src/style.css ;
+     - le numéro WhatsApp est dans src/data.js (champ whatsapp).
+
+     Ici, on ne touche en général qu'aux balises de partage (og:...) et au
+     numéro affiché dans le pied de page. Évite de changer les id="..." :
+     le JavaScript s'appuie dessus.
+     ========================================================================== -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="meta.title">GiftyBox — mugs, Hello Kitty &amp; makeup au Maroc</title>
+    <meta
+      name="description"
+      content="Mugs, Hello Kitty, boules à neige et makeup. Livraison gratuite en 24h au Maroc, paiement à la livraison, commande confirmée sur WhatsApp."
+    />
+    <link rel="canonical" href="https://giftybox.store/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GiftyBox" />
+    <meta property="og:title" content="GiftyBox — mugs, Hello Kitty &amp; makeup au Maroc" />
+    <meta property="og:url" content="https://giftybox.store/" />
+    <meta
+      property="og:description"
+      content="Mugs, Hello Kitty, boules à neige et makeup. Livraison gratuite en 24h au Maroc, paiement à la livraison, commande confirmée sur WhatsApp."
+    />
+    <meta property="og:locale" content="fr_MA" />
+    <meta name="theme-color" content="#fff8f5" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff9ecd'/%3E%3Cpath d='M16 25C9 19 7 15 9 12.5 11 10 15 11 16 13.5 17 11 21 10 23 12.5 25 15 23 19 16 25z' fill='%232b1a33'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <!-- ===================================================== HEADER -->
+    <header class="site-header">
+      <div class="wrap header__in">
+        <!-- LOGO DU MENU : remplace le fichier public/images/logo-header.png (même nom)
+             pour changer le logo. L'image contient déjà le nom GiftyBox. -->
+        <a class="logo" href="#accueil" aria-label="GiftyBox — accueil">
+          <img class="logo__img" src="/images/logo-header.png" alt="GiftyBox" width="420" height="102" />
+        </a>
+
+        <nav class="nav" aria-label="Navigation">
+          <a href="#boutique" data-i18n="nav.shop">Boutique</a>
+          <a href="#packs" data-i18n="nav.packs">Packs</a>
+          <a href="#commande" data-i18n="nav.order">Commande</a>
+        </nav>
+
+        <div class="header__right">
+          <div class="header__social">
+            <a id="header-insta" href="#" target="_blank" rel="noopener" aria-label="Instagram GiftyBox">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5.2" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a id="header-tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok GiftyBox">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M16.6 3h-2.7v11.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.6a5.6 5.6 0 1 0 4.7 5.5V9.3c1.1.8 2.4 1.3 3.9 1.3V7.9a4.1 4.1 0 0 1-3.9-4.9Z" />
+              </svg>
+            </a>
+          </div>
+          <div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="Changer de langue">
+            <button class="lang__btn is-active" type="button" data-lang="fr">FR</button>
+            <button class="lang__btn" type="button" data-lang="en">EN</button>
+          </div>
+          <button class="cart-btn" id="cart-open" type="button" data-i18n-aria="nav.cartAria">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8h12l1 12H5L6 8z" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span class="cart-btn__label" data-i18n="nav.cart">Panier</span>
+            <span class="cart-btn__count" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>livraison gratuite</span><i>✦</i><span>livraison 24h</span><i>✦</i
+        ><span>paiement à la livraison</span><i>✦</i><span>emballage cadeau offert</span><i>✦</i>
+        <span>livraison gratuite</span><i>✦</i><span>livraison 24h</span><i>✦</i
+        ><span>paiement à la livraison</span><i>✦</i><span>emballage cadeau offert</span><i>✦</i>
+      </div>
+    </div>
+
+    <main>
+      <!-- ===================================================== HERO -->
+      <section class="hero" id="accueil">
+        <div class="hero__blob hero__blob--a" aria-hidden="true"></div>
+        <div class="hero__blob hero__blob--b" aria-hidden="true"></div>
+
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              <span data-i18n="hero.eyebrow">nouveautés chaque semaine</span>
+            </p>
+            <h1 class="hero__title">
+              <span data-i18n="hero.titleA">Trop mignon.</span><br />
+              <span class="hl" data-i18n="hero.titleB">Livré en 24h.</span>
+            </h1>
+            <p class="hero__lead" data-i18n="hero.lead">
+              Mugs, Hello Kitty, boules à neige et makeup : de petits cadeaux qui font un grand
+              effet. Paiement à la livraison partout au Maroc.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--pink" href="#boutique">
+                <span data-i18n="hero.cta1">Voir la boutique</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--ghost" href="#packs" data-i18n="hero.cta2">Composer mon pack</a>
+            </div>
+            <ul class="hero__points">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg>
+                <span data-i18n="hero.point1">Livraison gratuite en 24h</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 11h20" stroke="currentColor" stroke-width="2"/><path d="M6 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span data-i18n="hero.point2">Paiement à la livraison</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 9.5c1 3 2.5 5 4 6 2-1 3-3 3.5-6-2 .8-5 .8-7.5 0Z" fill="currentColor"/></svg>
+                <span data-i18n="hero.point3">Confirmé sur WhatsApp</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero__stage">
+            <div class="stage" id="stage">
+              <div class="stage__glow" aria-hidden="true"></div>
+              <canvas id="hero-canvas" data-i18n-aria="hero.canvasAlt" aria-label="Hello Kitty en 3D qui tourne lentement"></canvas>
+              <div class="stage__fallback" id="hero-fallback" hidden></div>
+
+              <span class="sticker sticker--spin" aria-hidden="true">
+                <b>24h</b><small data-i18n="hero.sticker">emballé avec soin</small>
+              </span>
+              <span class="sticker sticker--cod" aria-hidden="true">
+                <span class="sticker__dot"></span>
+                <span data-i18n="hero.sticker2">paiement à la livraison</span>
+              </span>
+
+              <span class="stage__spark stage__spark--1" aria-hidden="true">✦</span>
+              <span class="stage__spark stage__spark--2" aria-hidden="true">✦</span>
+              <span class="stage__spark stage__spark--3" aria-hidden="true">✧</span>
+            </div>
+            <p class="stage__caption" aria-hidden="true">100 % mignon · 0 % prise de tête</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== BOUTIQUE -->
+      <section class="section" id="boutique">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="products.eyebrow">notre sélection</span></p>
+            <h2 class="sec-title" data-i18n="products.title">Nos petits trésors</h2>
+            <p class="sec-sub" data-i18n="products.sub">
+              Des cadeaux testés et approuvés par la team. Ajoute tes coups de cœur au panier.
+            </p>
+          </div>
+
+          <div class="filters" id="filters" role="toolbar" aria-label="Filtres produits">
+            <button class="chip is-active" type="button" data-filter="all"><span data-i18n="filters.all">Tout</span></button>
+            <button class="chip" type="button" data-filter="mugs" data-i18n="cat.mugs">Mugs</button>
+            <button class="chip" type="button" data-filter="kitty" data-i18n="cat.kitty">Hello Kitty</button>
+            <button class="chip" type="button" data-filter="globes" data-i18n="cat.globes">Boules à neige</button>
+            <button class="chip" type="button" data-filter="makeup" data-i18n="cat.makeup">Makeup</button>
+            <button class="chip" type="button" data-filter="chaines" data-i18n="cat.chaines">Chaînes</button>
+            <button class="chip" type="button" data-filter="packs" data-i18n="cat.packs">Packs</button>
+          </div>
+
+          <div class="grid" id="product-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================== PACKS -->
+      <section class="section section--packs" id="packs">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="packs.eyebrow">les packs</span></p>
+            <h2 class="sec-title" data-i18n="packs.title">Deux cadeaux, un petit prix</h2>
+            <p class="sec-sub" data-i18n="packs.sub">
+              Les combos préférés de nos clientes. Emballage cadeau offert sur chaque pack.
+            </p>
+          </div>
+
+          <div class="pack-grid" id="pack-grid"></div>
+
+          <div class="builder" id="builder">
+            <div class="builder__left">
+              <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="builder.eyebrow">à toi de jouer</span></p>
+              <h3 class="builder__title" data-i18n="builder.title">Compose ton pack</h3>
+              <p class="builder__sub" data-i18n="builder.sub">Le Hello Kitty est toujours inclus : choisis un mug, un maquillage, une boule à neige ou un collier.</p>
+              <p class="builder__pick" data-i18n="builder.pick">Choisis ton 2e article</p>
+              <div class="builder__pool" id="builder-pool"></div>
+            </div>
+
+            <aside class="builder__right">
+              <div class="builder__slots" id="builder-slots"></div>
+              <dl class="builder__totals">
+                <div class="builder__price-row">
+                  <dt data-i18n="builder.price">Prix du pack</dt>
+                  <dd id="builder-price">—</dd>
+                </div>
+                <div class="builder__line">
+                  <dt data-i18n="builder.fullPrice">Prix séparé</dt>
+                  <dd id="builder-full">—</dd>
+                </div>
+                <div class="builder__line builder__line--save">
+                  <dt data-i18n="builder.save">Tu économises</dt>
+                  <dd id="builder-save">—</dd>
+                </div>
+              </dl>
+              <button class="btn btn--pink btn--full" id="builder-add" type="button" disabled>
+                <span data-i18n="builder.add">Ajouter le pack au panier</span>
+              </button>
+              <p class="builder__hint" id="builder-hint"></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== COMMENT -->
+      <section class="section section--how" id="comment">
+        <div class="wrap">
+          <div class="sec-head sec-head--center">
+            <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="how.eyebrow">comment ça marche</span></p>
+            <h2 class="sec-title" data-i18n="how.title">Commander, c’est 3 étapes</h2>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3 data-i18n="how.1.t">Tu choisis</h3>
+              <p data-i18n="how.1.d">Ajoute tes articles au panier. Pas de compte, pas de carte bancaire.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3 data-i18n="how.2.t">Tu remplis le ticket</h3>
+              <p data-i18n="how.2.d">Nom, téléphone, ville, adresse. Ça prend 30 secondes.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3 data-i18n="how.3.t">On confirme sur WhatsApp</h3>
+              <p data-i18n="how.3.d">On t’écrit, on livre en 24h, et tu paies à la réception. Simple.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================================================== COMMANDE -->
+      <section class="section section--order" id="commande">
+        <div class="wrap order">
+          <div class="order__intro">
+            <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="checkout.eyebrow">la commande</span></p>
+            <h2 class="sec-title" data-i18n="checkout.title">Ton ticket de commande</h2>
+            <p class="sec-sub" data-i18n="checkout.sub">
+              Pas de paiement en ligne : on confirme tout sur WhatsApp, et tu paies quand le colis
+              arrive.
+            </p>
+            <ul class="order__perks">
+              <li><span aria-hidden="true">✦</span><span data-i18n="hero.point1">Livraison gratuite en 24h</span></li>
+              <li><span aria-hidden="true">✦</span><span data-i18n="hero.point2">Paiement à la livraison</span></li>
+              <li><span aria-hidden="true">✦</span><span data-i18n="hero.point3">Confirmé sur WhatsApp</span></li>
+            </ul>
+            <div class="order__sticker" aria-hidden="true">♡</div>
+          </div>
+
+          <div class="order__right">
+            <div class="order-result" id="order-result" hidden>
+              <div class="order-result__top">
+                <h3 data-i18n="checkout.successTitle">Commande prête ✦</h3>
+                <p data-i18n="checkout.successText">
+                  Vérifie le récapitulatif puis envoie-le sur WhatsApp. On te répond en quelques
+                  minutes et tu paies à la réception.
+                </p>
+              </div>
+              <pre class="order-result__preview" id="wa-preview"></pre>
+              <a class="btn btn--wa btn--full" id="wa-link" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-1.1 0-2.6-.7-1.9-.8-3.1-2.7-3.2-2.9-.1-.1-.7-1-.7-1.9 0-.9.5-1.3.7-1.5.2-.2.4-.2.5-.2h.4c.2 0 .4 0 .5.4l.7 1.6c0 .1.1.3 0 .4l-.3.4-.3.3c-.1.1-.2.2-.1.4.2.4.6 1 1.1 1.4.7.6 1.2.8 1.4.9.1.1.3.1.4 0l.6-.7c.1-.2.3-.1.4-.1l1.5.7c.2.1.4.2.4.4 0 .1 0 .4-.1.7Z" />
+                </svg>
+                <span data-i18n="checkout.wa">Envoyer sur WhatsApp</span>
+              </a>
+              <p class="order-result__hint" data-i18n="checkout.waHint">
+                Le message est déjà rempli. Il te reste juste à appuyer sur envoyer.
+              </p>
+            </div>
+
+            <form class="ticket" id="order-form" novalidate>
+              <div class="ticket__top">
+                <span class="ticket__brand">GiftyBox</span>
+                <span class="ticket__meta"><span data-i18n="checkout.ref">Ticket</span> <b id="ticket-ref">#SC-0000</b></span>
+              </div>
+              <div class="ticket__dash" aria-hidden="true"></div>
+              <div class="ticket__row ticket__row--head">
+                <span data-i18n="checkout.summary">Récapitulatif</span>
+                <span id="ticket-count">0</span>
+              </div>
+              <ul class="ticket__lines" id="ticket-lines"></ul>
+              <div class="ticket__total">
+                <div class="ticket__row ticket__row--big">
+                  <span data-i18n="cart.total">Total</span>
+                  <span id="ticket-total">0 DH</span>
+                </div>
+              </div>
+              <div class="ticket__dash" aria-hidden="true"></div>
+
+              <div class="ticket__fields">
+                <div class="field">
+                  <label for="f-name" data-i18n="checkout.name">Nom complet</label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" data-i18n-placeholder="checkout.namePh" placeholder="Ex. Salma El Amrani" />
+                  <p class="field__err" data-err="name" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-phone" data-i18n="checkout.phone">Téléphone (WhatsApp)</label>
+                  <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-i18n-placeholder="checkout.phonePh" placeholder="06 12 34 56 78" />
+                  <p class="field__err" data-err="phone" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-city" data-i18n="checkout.city">Ville</label>
+                  <input id="f-city" name="city" type="text" autocomplete="address-level2" data-i18n-placeholder="checkout.cityPh" placeholder="Casablanca" />
+                  <p class="field__err" data-err="city" hidden></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="f-address" data-i18n="checkout.address">Adresse</label>
+                  <input id="f-address" name="address" type="text" autocomplete="street-address" data-i18n-placeholder="checkout.addressPh" placeholder="Rue, numéro, quartier" />
+                  <p class="field__err" data-err="address" hidden></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="f-note" data-i18n="checkout.note">Note (optionnel)</label>
+                  <textarea id="f-note" name="note" rows="2" data-i18n-placeholder="checkout.notePh" placeholder="Emballage cadeau, couleur préférée…"></textarea>
+                </div>
+              </div>
+
+              <p class="ticket__cart-error" id="ticket-cart-error" hidden></p>
+
+              <button class="btn btn--ink btn--full" type="submit" data-i18n="checkout.submit">Valider ma commande</button>
+              <p class="ticket__note">
+                <span aria-hidden="true">♡</span>
+                <span data-i18n="checkout.disclaimer">Aucun paiement en ligne. Nous confirmons chaque commande sur WhatsApp avant l’envoi.</span>
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================== FOOTER -->
+    <footer class="site-footer">
+      <div class="wrap footer__grid">
+        <div class="footer__brand">
+          <!-- LOGO DU PIED DE PAGE : même dossier, public/images/logo.png. -->
+          <a class="logo logo--footer" href="#accueil" aria-label="GiftyBox — accueil">
+            <img class="logo__full" src="/images/logo.png" alt="GiftyBox" width="440" height="487" />
+          </a>
+          <p class="footer__tag">des petits cadeaux, beaucoup d’amour ✦</p>
+          <span class="badge badge--pink" data-i18n="footer.cod">Paiement à la livraison</span>
+        </div>
+
+        <div class="footer__col">
+          <h3 data-i18n="footer.about">Ce qu’on vend</h3>
+          <p data-i18n="footer.aboutText">
+            Mugs, Hello Kitty, boules à neige et makeup. Des cadeaux mignons à petits prix, choisis
+            avec soin.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3 data-i18n="footer.delivery">Livraison &amp; retours</h3>
+          <p data-i18n="footer.deliveryText">
+            Livraison gratuite partout au Maroc : 24h à Casablanca et Rabat, 48h dans le reste du
+            pays. Le prix affiché comprend déjà la livraison. Paiement à la livraison. Échange sous
+            48h si l’article arrive abîmé.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3 data-i18n="footer.contact">On parle ?</h3>
+          <p data-i18n="footer.contactText">
+            Une question, une couleur, un pack sur mesure ? Écris-nous sur WhatsApp.
+          </p>
+          <a class="footer__wa" id="footer-wa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-1.1 0-2.6-.7-1.9-.8-3.1-2.7-3.2-2.9-.1-.1-.7-1-.7-1.9 0-.9.5-1.3.7-1.5.2-.2.4-.2.5-.2h.4c.2 0 .4 0 .5.4l.7 1.6c0 .1.1.3 0 .4l-.3.4-.3.3c-.1.1-.2.2-.1.4.2.4.6 1 1.1 1.4.7.6 1.2.8 1.4.9.1.1.3.1.4 0l.6-.7c.1-.2.3-.1.4-.1l1.5.7c.2.1.4.2.4.4 0 .1 0 .4-.1.7Z" />
+            </svg>
+            <span id="footer-wa-text">+212 688-599468</span>
+          </a>
+          <div class="footer__social">
+            <a id="footer-insta" href="#" target="_blank" rel="noopener" aria-label="Instagram GiftyBox">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5.2" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a id="footer-tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok GiftyBox">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                <path d="M16.6 3h-2.7v11.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.6a5.6 5.6 0 1 0 4.7 5.5V9.3c1.1.8 2.4 1.3 3.9 1.3V7.9a4.1 4.1 0 0 1-3.9-4.9Z" />
+              </svg>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap footer__bottom">
+        <p>© <span id="year">2026</span> GiftyBox. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+        <p data-i18n="footer.madeIn">Fait avec ♥ au Maroc</p>
+      </div>
+    </footer>
+
+    <!-- ===================================================== PANIER -->
+    <div class="cart-overlay" id="cart-overlay" hidden></div>
+    <aside class="cart" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+      <header class="cart__head">
+        <h2 id="cart-title" data-i18n="cart.title">Ton panier</h2>
+        <button class="icon-btn" id="cart-close" type="button" data-i18n-aria="cart.close" aria-label="Fermer le panier">✕</button>
+      </header>
+      <p class="cart__shipping" id="cart-shipping-msg"></p>
+      <div class="cart__body" id="cart-body"></div>
+      <footer class="cart__foot">
+        <dl class="cart__totals">
+          <div class="cart__total"><dt data-i18n="cart.total">Total</dt><dd id="cart-total">0 DH</dd></div>
+        </dl>
+        <button class="btn btn--ink btn--full" id="cart-checkout" type="button" data-i18n="cart.checkout">Passer la commande</button>
+        <p class="cart__note" data-i18n="cart.note">Paiement à la livraison · confirmation sur WhatsApp</p>
+      </footer>
+    </aside>
+
+    <!-- ===================================================== FICHE PRODUIT
+         S'ouvre quand on clique sur une carte de la boutique.
+         Le contenu (photo, prix, stock) est rempli par src/main.js. -->
+    <div class="pv-overlay" id="pv-overlay" hidden></div>
+    <div class="pv" id="product-view" role="dialog" aria-modal="true" aria-labelledby="pv-title" aria-hidden="true">
+      <button class="icon-btn pv__close" id="pv-close" type="button" data-i18n-aria="product.close" aria-label="Fermer la fiche produit">✕</button>
+
+      <div class="pv__media">
+        <div class="pv__stage" id="pv-stage"></div>
+        <span class="pv__count" id="pv-count" hidden></span>
+        <div class="pv__thumbs" id="pv-thumbs" role="group" data-i18n-aria="product.gallery" aria-label="Photos du produit" hidden></div>
+      </div>
+
+      <div class="pv__info">
+        <span class="pv__cat" id="pv-cat"></span>
+        <h2 class="pv__title" id="pv-title"></h2>
+        <p class="pv__desc" id="pv-desc"></p>
+
+        <div class="pv__price-row">
+          <span class="pv__price" id="pv-price"></span>
+          <span class="pv__old" id="pv-old" hidden></span>
+          <span class="pv__stock" id="pv-stock" hidden></span>
+        </div>
+
+        <ul class="pv__perks">
+          <li><span aria-hidden="true">✦</span><span data-i18n="product.freeDelivery">Livraison gratuite</span></li>
+          <li><span aria-hidden="true">✦</span><span data-i18n="product.cod">Paiement à la livraison</span></li>
+        </ul>
+
+        <div class="pv__buy">
+          <div class="qty pv__qty" role="group" data-i18n-aria="product.qty" aria-label="Quantité">
+            <button type="button" id="pv-minus" data-i18n-aria="cart.decrease" aria-label="Diminuer">−</button>
+            <span id="pv-qty">1</span>
+            <button type="button" id="pv-plus" data-i18n-aria="cart.increase" aria-label="Augmenter">+</button>
+          </div>
+          <button class="btn btn--pink pv__add" id="pv-add" type="button" data-i18n="product.addToCart">Ajouter au panier</button>
+        </div>
+        <p class="pv__hint" id="pv-hint"></p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

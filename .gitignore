@@ -1,0 +1,18 @@
+# Dépendances (npm install les recrée)
+node_modules/
+
+# Résultat du build (GitHub Actions le recrée)
+dist/
+
+# Fichiers temporaires de l'outil de travail
+.freebuff/
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Important : public/models/ et models/ ne sont PAS ignorés.
+# Le modèle hello-kitty.glb doit être versionné pour le hero 3D.
