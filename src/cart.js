@@ -137,7 +137,7 @@ export function resolveLine(line, lang = 'fr') {
       key: line.key,
       qty: line.qty,
       price: composePackPrice([kitty.id, addon.id]),
-      oldPrice: kitty.price + addon.price,
+      oldPrice: null, // Pas de réduction : pas de prix barré pour un pack composé.
       title: tr('cart.packTitle', {
         name: addon.short?.[lang] || addon.name[lang] || addon.name.fr,
       }),

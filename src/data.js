@@ -407,8 +407,9 @@ export function productImages(product) {
   return product.image ? [product.image] : [];
 }
 
-/** Prix d'un pack composé : −15 %, arrondi à 5 DH. */
+/* Prix d'un pack composé : la somme des prix, sans réduction.
+   Taha ne veut pas de réduction quand deux produits sont choisis séparément. */
 export function composePackPrice(ids) {
   const sum = ids.reduce((total, id) => total + (getProduct(id)?.price || 0), 0);
-  return Math.round((sum * 0.85) / 5) * 5;
+  return sum;
 }

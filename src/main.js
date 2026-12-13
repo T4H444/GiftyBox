@@ -393,12 +393,10 @@ function renderSlots() {
   slots.innerHTML = kittySlot + addonSlot;
 
   const ready = Boolean(addon);
-  const full = ready ? kittyProduct.price + addon.price : 0;
+  // Pas de réduction : le prix du pack composé = la somme des deux prix.
   const price = ready ? composePackPrice([PACK_KITTY_ID, addon.id]) : 0;
 
   $('#builder-price').textContent = ready ? formatPrice(price) : '—';
-  $('#builder-full').textContent = ready ? formatPrice(full) : '—';
-  $('#builder-save').textContent = ready ? `−${formatPrice(full - price)}` : '—';
 
   const add = $('#builder-add');
   add.disabled = !ready;

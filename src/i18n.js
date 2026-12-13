@@ -82,8 +82,6 @@ export const STRINGS = {
     'builder.included': 'Inclus',
     'builder.emptySlot': 'Choisir…',
     'builder.price': 'Prix du pack',
-    'builder.fullPrice': 'Prix séparé',
-    'builder.save': 'Tu économises',
     'builder.add': 'Ajouter le pack au panier',
     'builder.hint':
       'Choisis un 2e article : un mug, un maquillage, une boule à neige ou un collier.',
@@ -113,7 +111,7 @@ export const STRINGS = {
     'cart.items': 'article(s)',
     'cart.custom': 'Pack composé',
     'cart.packTitle': 'Pack GiftyBox — Hello Kitty + {name}',
-    'cart.packSub': 'Hello Kitty inclus · −15 %',
+    'cart.packSub': 'Hello Kitty inclus · prix normal',
     'cart.kittyIncluded': 'Hello Kitty inclus',
     'cart.gift': 'Emballage cadeau offert',
 
@@ -255,8 +253,6 @@ export const STRINGS = {
     'builder.included': 'Included',
     'builder.emptySlot': 'Choose…',
     'builder.price': 'Bundle price',
-    'builder.fullPrice': 'Bought apart',
-    'builder.save': 'You save',
     'builder.add': 'Add bundle to cart',
     'builder.hint':
       'Pick a second item: a mug, a makeup item, a snow globe or a necklace.',
@@ -286,7 +282,7 @@ export const STRINGS = {
     'cart.items': 'item(s)',
     'cart.custom': 'Custom bundle',
     'cart.packTitle': 'GiftyBox bundle — Hello Kitty + {name}',
-    'cart.packSub': 'Hello Kitty included · 15% off',
+    'cart.packSub': 'Hello Kitty included · regular price',
     'cart.kittyIncluded': 'Hello Kitty included',
     'cart.gift': 'Free gift wrap',
 
