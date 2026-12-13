@@ -277,6 +277,11 @@ function renderPacks() {
   const wrap = $('#pack-grid');
   wrap.innerHTML = PACKS.map((p) => {
     const save = p.oldPrice ? p.oldPrice - p.price : 0;
+    // Photo du pack si elle existe, sinon l'illustration dessinée.
+    const photos = productImages(p);
+    const media = photos.length
+      ? `<img class="pack-card__photo" src="${esc(photos[0])}" alt="${esc(p.name[state.lang])}" loading="lazy" />`
+      : artSVG(p.art);
     const included = (p.includes || []).map((id) => getProduct(id)).filter(Boolean);
     const kittyItems = included.filter((item) => item.category === 'kitty');
     const otherItems = included.filter((item) => item.category !== 'kitty');
@@ -296,7 +301,7 @@ function renderPacks() {
     return `<article class="pack-card">
       <div class="pack-card__art">
         ${tag}
-        ${artSVG(p.art)}
+        ${media}
         ${save ? `<span class="pack-card__save">−${formatPrice(save)}</span>` : ''}
       </div>
       <div class="pack-card__body">
@@ -317,7 +322,6 @@ function renderPacks() {
     </article>`;
   }).join('');
 }
-
 /* ============================================================ COMPOSEUR */
 /* Hello Kitty est toujours incluse. Le client choisit UN seul 2e article. */
 const kittyProduct = getProduct(PACK_KITTY_ID);
