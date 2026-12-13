@@ -362,7 +362,13 @@ function renderSlots() {
 
   const kittySlot = `<div class="slot slot--fixed">
     <span class="slot__label">${t('builder.kittySlot')}</span>
-    <span class="slot__art">${artSVG(kittyProduct.art)}</span>
+    <span class="slot__art">${
+      productImages(kittyProduct)[0]
+        ? `<img src="${esc(productImages(kittyProduct)[0])}" alt="${esc(
+            kittyProduct.name[state.lang]
+          )}" loading="lazy" />`
+        : artSVG(kittyProduct.art)
+    }</span>
     <span class="slot__name">${esc(kittyProduct.name[state.lang])}</span>
     <span class="slot__badge">✓ ${t('builder.included')}</span>
   </div>`;
