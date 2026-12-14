@@ -54,7 +54,7 @@ export const SHOP = {
   city: 'Fes',
   // Monnaie affichée après le prix.
   currency: 'DH',
-  // Livraison gratuite : son coût est déjà compris dans les prix des produits.
+  // Les tarifs de livraison par ville sont dans src/delivery.js.
 };
 
 /* ----------------------------------------------------------------------------

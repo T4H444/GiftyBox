@@ -886,6 +886,17 @@ img {
   padding-top: 0.7rem;
 }
 
+.card__ship {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.card__ship--free {
+  color: #14805c;
+}
+
 .card__price-wrap {
   display: flex;
   align-items: baseline;
@@ -1084,6 +1095,13 @@ img {
 .pack-card__kitty {
   font-weight: 800;
   color: var(--pink-deep);
+}
+
+.pack-card__ship {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #14805c;
+  margin-top: 0.35rem;
 }
 
 .pack-card__foot {
@@ -1637,6 +1655,11 @@ img {
   font-weight: 700;
 }
 
+.ticket__row--soft .is-free {
+  color: #14805c;
+  font-weight: 800;
+}
+
 .ticket__row--big {
   border-top: 2px dashed rgba(43, 26, 51, 0.28);
   margin-top: 0.35rem;
@@ -1676,6 +1699,7 @@ img {
 }
 
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   border: 2.5px solid var(--ink);
@@ -1696,12 +1720,14 @@ img {
 }
 
 .field input:focus,
+.field select:focus,
 .field textarea:focus {
   outline: none;
   box-shadow: 3px 3px 0 var(--pink);
 }
 
 .field.is-invalid input,
+.field.is-invalid select,
 .field.is-invalid textarea {
   border-color: #d61f69;
   background: #fff1f5;
@@ -2135,6 +2161,11 @@ img {
 .cart__totals dd {
   margin: 0;
   color: var(--ink);
+}
+
+.cart__totals dd.is-free {
+  color: #14805c;
+  font-weight: 800;
 }
 
 .cart__total {
@@ -2817,4 +2848,24 @@ img {
   .ticker__track {
     animation: none;
   }
+}
+
+.field select {
+  appearance: none;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.2rem;
+}
+
+.field select:disabled {
+  color: #a996b0;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }

@@ -20,20 +20,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="meta.title">GiftyBox — mugs, Hello Kitty &amp; makeup au Maroc</title>
+    <title data-i18n="meta.title">GiftyBox · Mugs, Hello Kitty &amp; makeup au Maroc</title>
     <meta
       name="description"
-      content="Mugs, Hello Kitty, boules à neige et makeup. Livraison gratuite en 24h au Maroc, paiement à la livraison, commande confirmée sur WhatsApp."
+      content="De petits cadeaux qui font un grand effet. Livraison 24h, paiement à la livraison."
     />
     <link rel="canonical" href="https://giftybox.store/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GiftyBox" />
-    <meta property="og:title" content="GiftyBox — mugs, Hello Kitty &amp; makeup au Maroc" />
+    <meta property="og:title" content="GiftyBox · Mugs, Hello Kitty &amp; makeup au Maroc" />
     <meta property="og:url" content="https://giftybox.store/" />
     <meta
       property="og:description"
-      content="Mugs, Hello Kitty, boules à neige et makeup. Livraison gratuite en 24h au Maroc, paiement à la livraison, commande confirmée sur WhatsApp."
+      content="De petits cadeaux qui font un grand effet. Livraison 24h, paiement à la livraison."
     />
+    <meta property="og:image" content="https://giftybox.store/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GiftyBox" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="fr_MA" />
     <meta name="theme-color" content="#fff8f5" />
     <link
@@ -90,9 +95,9 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>livraison gratuite</span><i>✦</i><span>livraison 24h</span><i>✦</i
+        <span>livraison dès 20 DH</span><i>✦</i><span>livraison 24h</span><i>✦</i
         ><span>paiement à la livraison</span><i>✦</i><span>emballage cadeau offert</span><i>✦</i>
-        <span>livraison gratuite</span><i>✦</i><span>livraison 24h</span><i>✦</i
+        <span>livraison dès 20 DH</span><i>✦</i><span>livraison 24h</span><i>✦</i
         ><span>paiement à la livraison</span><i>✦</i><span>emballage cadeau offert</span><i>✦</i>
       </div>
     </div>
@@ -127,7 +132,7 @@
             <ul class="hero__points">
               <li>
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg>
-                <span data-i18n="hero.point1">Livraison gratuite en 24h</span>
+                <span data-i18n="hero.point1">Livraison dès 20 DH</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 11h20" stroke="currentColor" stroke-width="2"/><path d="M6 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -305,6 +310,10 @@
               </div>
               <ul class="ticket__lines" id="ticket-lines"></ul>
               <div class="ticket__total">
+                <div class="ticket__row ticket__row--soft">
+                  <span id="ticket-delivery-label" data-i18n="cart.delivery">Livraison</span>
+                  <span id="ticket-delivery">—</span>
+                </div>
                 <div class="ticket__row ticket__row--big">
                   <span data-i18n="cart.total">Total</span>
                   <span id="ticket-total">0 DH</span>
@@ -325,7 +334,9 @@
                 </div>
                 <div class="field">
                   <label for="f-city" data-i18n="checkout.city">Ville</label>
-                  <input id="f-city" name="city" type="text" autocomplete="address-level2" data-i18n-placeholder="checkout.cityPh" placeholder="Casablanca" />
+                  <select id="f-city" name="city" autocomplete="address-level2">
+                    <option value="" selected disabled>Choisir votre ville</option>
+                  </select>
                   <p class="field__err" data-err="city" hidden></p>
                 </div>
                 <div class="field field--wide">
@@ -341,7 +352,7 @@
 
               <p class="ticket__cart-error" id="ticket-cart-error" hidden></p>
 
-              <button class="btn btn--ink btn--full" type="submit" data-i18n="checkout.submit">Valider ma commande</button>
+              <button class="btn btn--ink btn--full" id="order-submit" type="submit" data-i18n="checkout.submit">Valider ma commande</button>
               <p class="ticket__note">
                 <span aria-hidden="true">♡</span>
                 <span data-i18n="checkout.disclaimer">Aucun paiement en ligne. Nous confirmons chaque commande sur WhatsApp avant l’envoi.</span>
@@ -375,8 +386,9 @@
         <div class="footer__col">
           <h3 data-i18n="footer.delivery">Livraison &amp; retours</h3>
           <p data-i18n="footer.deliveryText">
-            Livraison gratuite partout au Maroc : 24h à Casablanca et Rabat, 48h dans le reste du
-            pays. Le prix affiché comprend déjà la livraison. Paiement à la livraison. Échange sous
+            Livraison partout au Maroc sous 24 à 48h : 20 DH à Fès, 30 DH à Sefrou, Ribate el
+            Kheir et Casablanca, 35 DH dans les grandes villes (Rabat, Marrakech, Tanger…), 40 DH
+            ailleurs. Livraison gratuite pour tous les packs. Paiement à la livraison. Échange sous
             48h si l’article arrive abîmé.
           </p>
         </div>
@@ -428,6 +440,7 @@
       <div class="cart__body" id="cart-body"></div>
       <footer class="cart__foot">
         <dl class="cart__totals">
+          <div class="cart__delivery"><dt id="cart-delivery-label" data-i18n="cart.delivery">Livraison</dt><dd id="cart-delivery">—</dd></div>
           <div class="cart__total"><dt data-i18n="cart.total">Total</dt><dd id="cart-total">0 DH</dd></div>
         </dl>
         <button class="btn btn--ink btn--full" id="cart-checkout" type="button" data-i18n="cart.checkout">Passer la commande</button>
@@ -460,7 +473,7 @@
         </div>
 
         <ul class="pv__perks">
-          <li><span aria-hidden="true">✦</span><span data-i18n="product.freeDelivery">Livraison gratuite</span></li>
+          <li><span aria-hidden="true">✦</span><span id="pv-perk-delivery" data-i18n="product.freeDelivery">Livraison gratuite</span></li>
           <li><span aria-hidden="true">✦</span><span data-i18n="product.cod">Paiement à la livraison</span></li>
         </ul>
 

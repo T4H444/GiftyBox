@@ -18,12 +18,13 @@ import { makeT } from './i18n.js';
 import { artSVG } from './art.js';
 import * as cart from './cart.js';
 import { initHero3D } from './hero3d.js';
+import { cityList, deliveryFee, hasNormalItem, getCity } from './delivery.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const LANG_KEY = 'giftybox-lang';
 
-const state = { lang: 'fr', filter: 'all', pick: null, order: null };
+const state = { lang: 'fr', filter: 'all', pick: null, order: null, city: '' };
 let t = makeT('fr');
 let lastFocus = null;
 let toastTimer = 0;
@@ -111,6 +112,9 @@ function cardHTML(p, index) {
       <span class="card__cat">${esc(categoryLabel(p.category))}</span>
       <h3 class="card__name">${esc(p.name[state.lang])}</h3>
       <p class="card__desc">${esc(p.desc[state.lang])} · ${esc(p.sizes)}</p>
+      <p class="card__ship${p.category === 'packs' ? ' card__ship--free' : ''}">${t(
+        p.category === 'packs' ? 'product.freeDelivery' : 'product.delivery'
+      )}</p>
       <div class="card__foot">
         <div class="card__price-wrap">
           <span class="card__price">${formatPrice(p.price)}</span>${old}
@@ -176,6 +180,10 @@ function renderProductView() {
   $('#pv-title').textContent = p.name[state.lang];
   $('#pv-desc').textContent = `${p.desc[state.lang]} · ${p.sizes}`;
   $('#pv-price').textContent = formatPrice(p.price);
+
+  // Livraison : gratuite pour un pack, tarif de la ville pour un article normal.
+  const perk = $('#pv-perk-delivery');
+  if (perk) perk.textContent = t(p.category === 'packs' ? 'product.freeDelivery' : 'product.delivery');
 
   const old = $('#pv-old');
   old.hidden = !p.oldPrice;
@@ -307,6 +315,7 @@ function renderPacks() {
       <div class="pack-card__body">
         <h3>${esc(p.name[state.lang])}</h3>
         <p class="pack-card__desc">${esc(p.desc[state.lang])}</p>
+        <p class="pack-card__ship">${t('pack.freeDelivery')}</p>
         <p class="pack-card__inc-title">${t('pack.contains')}</p>
         <ul class="pack-card__list">${list}</ul>
         <div class="pack-card__foot">
@@ -449,12 +458,25 @@ function renderCart() {
       .join('');
   }
 
-  const { total } = cart.cartTotals();
+  const onlyPacks = cart.getLines().length > 0 && !hasNormalItem(cart.getLines());
+  const city = getCity(state.city);
+  const { delivery, total } = cart.cartTotals(state.city);
   $('#cart-total').textContent = formatPrice(total);
 
+  // Ligne livraison : « Livraison gratuite » si le panier ne contient que des packs.
+  const deliveryLabel = $('#cart-delivery-label');
+  if (deliveryLabel) {
+    deliveryLabel.textContent = city ? t('cart.deliveryCity', { city: city[state.lang] }) : t('cart.delivery');
+  }
+  const deliveryAmount = $('#cart-delivery');
+  if (deliveryAmount) {
+    deliveryAmount.textContent = onlyPacks ? t('product.freeDelivery') : formatPrice(delivery);
+    deliveryAmount.classList.toggle('is-free', onlyPacks);
+  }
+
   const msg = $('#cart-shipping-msg');
-  msg.textContent = t('cart.freeBanner');
-  msg.classList.add('is-free');
+  msg.textContent = onlyPacks ? t('cart.freeBanner') : t('cart.deliveryHint');
+  msg.classList.toggle('is-free', onlyPacks);
 }
 
 function openCart() {
@@ -524,9 +546,54 @@ function renderTicket() {
       .join('');
   }
 
-  const { total } = cart.cartTotals();
+  const onlyPacks = lines.length > 0 && !hasNormalItem(lines);
+  const city = getCity(state.city);
+  const { delivery, total } = cart.cartTotals(state.city);
+
+  // Livraison : gratuite pour un pack, sinon le tarif de la ville choisie.
+  const deliveryLabel = $('#ticket-delivery-label');
+  if (deliveryLabel) {
+    deliveryLabel.textContent = city ? t('cart.deliveryCity', { city: city[state.lang] }) : t('cart.delivery');
+  }
+  const deliveryAmount = $('#ticket-delivery');
+  if (deliveryAmount) {
+    deliveryAmount.textContent = !lines.length
+      ? '—'
+      : onlyPacks
+        ? t('product.freeDelivery')
+        : city
+          ? formatPrice(delivery)
+          : '—';
+    deliveryAmount.classList.toggle('is-free', onlyPacks);
+  }
+
   $('#ticket-total').textContent = formatPrice(total);
   $('#ticket-count').textContent = `${cart.cartCount()} ${t('cart.items')}`;
+
+  syncOrderCity(lines);
+}
+
+/* Remplit la liste des villes et bloque le bouton « Valider ma commande »
+   tant qu'aucune ville n'est choisie : seulement quand le panier contient
+   un article normal (un pack seul est livré gratuitement, la ville reste
+   utile pour le message WhatsApp). */
+function syncOrderCity(lines) {
+  const select = $('#f-city');
+  if (!select) return;
+  const current = state.city;
+  const placeholder = `<option value=""${current ? '' : ' selected'} disabled>${esc(t('checkout.cityPh'))}</option>`;
+  select.innerHTML =
+    placeholder +
+    cityList()
+      .map(
+        (c) =>
+          `<option value="${c.id}"${c.id === current ? ' selected' : ''}>${esc(c[state.lang])} — ${formatPrice(c.fee)}</option>`
+      )
+      .join('');
+  select.value = current;
+
+  const submit = $('#order-submit');
+  if (submit) submit.disabled = Boolean(lines.length && hasNormalItem(lines) && !current);
 }
 
 function setTicketRef() {
@@ -544,7 +611,8 @@ function readForm() {
   return {
     name: $('#f-name').value.trim(),
     phone: $('#f-phone').value.trim(),
-    city: $('#f-city').value.trim(),
+    city: getCity($('#f-city').value)?.[state.lang] || '',
+    cityId: $('#f-city').value,
     address: $('#f-address').value.trim(),
     note: $('#f-note').value.trim(),
   };
@@ -556,13 +624,14 @@ function validate() {
 
   if (values.name.length < 2) errors.name = t('checkout.err.name');
   if (!isMoroccanPhone(values.phone)) errors.phone = t('checkout.err.phone');
-  if (values.city.length < 2) errors.city = t('checkout.err.city');
+  // La ville n'est obligatoire que s'il y a un article normal à livrer.
+  if (values.city.length < 2 && hasNormalItem(cart.getLines())) errors.city = t('checkout.err.city');
   if (values.address.length < 5) errors.address = t('checkout.err.address');
 
   ['name', 'phone', 'city', 'address'].forEach((key) => {
     const err = $(`[data-err="${key}"]`);
     const field = err.closest('.field');
-    const input = field.querySelector('input, textarea');
+    const input = field.querySelector('input, select, textarea');
     if (errors[key]) {
       err.textContent = errors[key];
       err.hidden = false;
@@ -588,17 +657,25 @@ function buildMessage(order) {
     })
     .filter(Boolean);
 
-  const { total } = cart.cartTotals();
+  const cityId = order.cityId || state.city;
+  const onlyPacks = !hasNormalItem(cart.getLines());
+  const cityName = getCity(cityId)?.[state.lang] || order.city;
+  const { delivery, total } = cart.cartTotals(cityId);
+  // Produits, puis la livraison (ville + tarif, ou « Livraison gratuite »), puis le total.
+  const shipping = onlyPacks
+    ? `${t('product.freeDelivery')}${cityName ? ` — ${cityName}` : ''}`
+    : `${t('wa.delivery')} : ${cityName} — ${formatPrice(delivery)}`;
   const lines = [
     t('wa.header'),
     '',
     ...items,
     '',
+    shipping,
     `${t('wa.total')} : ${formatPrice(total)}`,
     '',
     `${t('wa.name')} : ${order.name}`,
     `${t('wa.phone')} : ${order.phone.replace(/[\s.\-()/]/g, '')}`,
-    `${t('wa.city')} : ${order.city}`,
+    `${t('wa.city')} : ${order.city || t('wa.cityLater')}`,
     `${t('wa.address')} : ${order.address}`,
   ];
   if (order.note) lines.push(`${t('wa.note')} : ${order.note}`);
@@ -857,7 +934,7 @@ function wireEvents() {
 
     const { ok, values } = validate();
     if (!ok) {
-      const firstInvalid = $('.field.is-invalid input, .field.is-invalid textarea');
+      const firstInvalid = $('.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea');
       if (firstInvalid) firstInvalid.focus({ preventScroll: false });
       return;
     }
@@ -871,6 +948,18 @@ function wireEvents() {
     e.target.removeAttribute('aria-invalid');
     const err = field.querySelector('.field__err');
     if (err) err.hidden = true;
+  });
+
+  // ville choisie : la livraison et le total se mettent à jour tout de suite.
+  $('#f-city').addEventListener('change', () => {
+    state.city = $('#f-city').value;
+    renderCart();
+    renderTicket();
+    if (state.order) {
+      state.order.cityId = state.city;
+      state.order.city = getCity(state.city)?.[state.lang] || '';
+      renderOrderResult();
+    }
   });
 
   // langue

@@ -2,6 +2,7 @@
    Une ligne = { key, qty }  (key: "p:<id>" pour un produit, "c:<idA>+<idB>" pour un pack composé) */
 
 import { getProduct, composePackPrice, productImages, PACK_KITTY_ID } from './data.js';
+import { deliveryFee } from './delivery.js';
 import { makeT } from './i18n.js';
 
 const KEY = 'giftybox-cart-v1';
@@ -205,11 +206,14 @@ export function clearCart() {
 
 export const cartCount = () => lines.reduce((n, l) => n + l.qty, 0);
 
-/* Livraison gratuite : le total est seulement la somme des articles. */
-export function cartTotals() {
+/* Total = articles + livraison.
+   La livraison dépend de la ville choisie à la commande (voir src/delivery.js).
+   Un panier qui ne contient que des packs : livraison gratuite (0 DH). */
+export function cartTotals(cityId = '') {
   const subtotal = lines.reduce((sum, l) => {
     const r = resolveLine(l);
     return sum + (r ? r.price * l.qty : 0);
   }, 0);
-  return { subtotal, total: subtotal };
+  const delivery = deliveryFee(lines, cityId);
+  return { subtotal, delivery, total: subtotal + delivery };
 }
