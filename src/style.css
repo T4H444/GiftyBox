@@ -2212,9 +2212,11 @@ img {
   inset: 0;
   margin: auto;
   width: min(940px, calc(100% - 2rem));
+  height: min(92vh, 780px);
   max-height: min(92vh, 780px);
   display: grid;
   grid-template-columns: 1.05fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
   background: var(--cream);
   border: var(--border);
   border-radius: 28px;
@@ -2239,19 +2241,23 @@ img {
   z-index: 3;
 }
 
+/* Colonne photo : la grande photo prend toute la hauteur qui reste,
+   la bande de vignettes garde sa hauteur fixe et reste toujours visible. */
 .pv__media {
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-height: 0;
+  overflow: hidden;
   background: var(--pink-pale);
   border-right: var(--border);
 }
 
 .pv__stage {
   position: relative;
-  flex: 1;
-  min-height: 240px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -2285,28 +2291,27 @@ img {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
+/* Bande de vignettes : hauteur fixe, toutes les vignettes sur une rangée,
+   chacune prend la même largeur. Pas de défilement, pas de marge. */
 .pv__thumbs {
+  flex: 0 0 auto;
   display: flex;
   gap: 0;
+  height: 78px;
   padding: 0;
-  overflow-x: auto;
+  overflow: hidden;
   border-top: var(--border);
   background: var(--pink-pale);
-  scrollbar-width: none;
 }
 
 .pv__thumbs[hidden] {
   display: none;
 }
 
-.pv__thumbs::-webkit-scrollbar {
-  display: none;
-}
-
 .pv__thumb {
   flex: 1 1 0;
   min-width: 0;
-  height: 72px;
+  height: 100%;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -2337,6 +2342,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  min-height: 0;
   padding: 1.7rem 1.6rem 1.5rem;
   overflow-y: auto;
 }
@@ -2780,25 +2786,29 @@ img {
 
   .pv {
     grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     width: calc(100% - 1rem);
+    height: 94vh;
     max-height: 94vh;
     border-radius: 22px;
     box-shadow: 6px 6px 0 var(--ink);
   }
 
   .pv__media {
+    height: auto;
     border-right: 0;
     border-bottom: var(--border);
   }
 
   .pv__stage {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     aspect-ratio: 1 / 1;
+    width: 100%;
     min-height: 0;
   }
 
-  .pv__thumb {
-    height: 58px;
+  .pv__thumbs {
+    height: 66px;
   }
 
   .pv__info {
