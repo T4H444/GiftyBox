@@ -29,6 +29,31 @@ let t = makeT('fr');
 let lastFocus = null;
 let toastTimer = 0;
 
+/* ============================================================ HISTORIQUE
+   Chaque panneau ouvert (fiche produit, panier) ajoute une entrée dans
+   l'historique du téléphone. Le bouton « retour » ferme alors seulement
+   le panneau ouvert, au lieu de quitter le site. */
+const overlayStack = [];
+let ignoreBack = 0;
+
+function pushOverlay(kind) {
+  overlayStack.push(kind);
+  history.pushState({ gbOverlay: kind }, '', location.href);
+}
+
+/* Retire l'entrée d'historique du panneau fermé par ✕, Échap ou le clic
+   sur le fond. Le popstate provoqué par ce retour est ignoré. */
+function dropOverlay(kind) {
+  const i = overlayStack.lastIndexOf(kind);
+  if (i === -1) return;
+  const wasTop = i === overlayStack.length - 1;
+  overlayStack.splice(i, 1);
+  if (wasTop) {
+    ignoreBack += 1;
+    history.back();
+  }
+}
+
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -244,8 +269,9 @@ function syncProductView() {
 
 function openProduct(id) {
   const p = getProduct(id);
-  if (!p) return;
+  if (!p || pv.id) return;
   pv.id = id;
+  pushOverlay('product');
   pv.index = 0;
   pv.qty = 1;
   lastFocus = document.activeElement;
@@ -267,6 +293,7 @@ function closeProduct() {
   const panel = $('#product-view');
   const overlay = $('#pv-overlay');
   if (!panel.classList.contains('is-open')) return;
+  dropOverlay('product');
   panel.classList.remove('is-open');
   overlay.classList.remove('is-open');
   panel.setAttribute('aria-hidden', 'true');
@@ -482,6 +509,8 @@ function renderCart() {
 function openCart() {
   const panel = $('#cart-panel');
   const overlay = $('#cart-overlay');
+  if (panel.classList.contains('is-open')) return;
+  pushOverlay('cart');
   lastFocus = document.activeElement;
   overlay.hidden = false;
   panel.setAttribute('aria-hidden', 'false');
@@ -496,6 +525,8 @@ function openCart() {
 function closeCart() {
   const panel = $('#cart-panel');
   const overlay = $('#cart-overlay');
+  if (!panel.classList.contains('is-open')) return;
+  dropOverlay('cart');
   panel.classList.remove('is-open');
   overlay.classList.remove('is-open');
   panel.setAttribute('aria-hidden', 'true');
@@ -740,6 +771,18 @@ function updateFooterLinks() {
 
 /* ============================================================ EVENTS */
 function wireEvents() {
+  // bouton « retour » du téléphone : ferme le dernier panneau ouvert.
+  window.addEventListener('popstate', () => {
+    if (ignoreBack > 0) {
+      ignoreBack -= 1;
+      return;
+    }
+    if (!overlayStack.length) return;
+    const kind = overlayStack.pop();
+    if (kind === 'product') closeProduct();
+    else if (kind === 'cart') closeCart();
+  });
+
   // cart panel
   $('#cart-open').addEventListener('click', openCart);
   $('#cart-close').addEventListener('click', closeCart);
@@ -979,6 +1022,11 @@ function wireEvents() {
 
 /* ============================================================ INIT */
 function init() {
+  // Si la page est rechargée alors qu'une entrée de panneau était active,
+  // on l'efface : un retour suivant ne doit pas rester bloqué.
+  if (history.state && history.state.gbOverlay) {
+    history.replaceState(null, '', location.href);
+  }
   cart.loadCart();
   setTicketRef();
   $('#year').textContent = String(new Date().getFullYear());
