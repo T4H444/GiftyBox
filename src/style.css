@@ -2291,34 +2291,42 @@ img {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-/* Bande de vignettes : hauteur fixe, toutes les vignettes sur une rangée,
-   chacune prend la même largeur. Pas de défilement, pas de marge. */
+/* Bande de vignettes : hauteur fixe (elle ne rétrécit jamais), bande
+   blanche, petites photos carrées encadrées comme avant. Défilement
+   horizontal seulement si les vignettes ne tiennent pas. */
 .pv__thumbs {
   flex: 0 0 auto;
   display: flex;
-  gap: 0;
-  height: 78px;
-  padding: 0;
-  overflow: hidden;
-  border-top: var(--border);
-  background: var(--pink-pale);
+  align-items: center;
+  gap: 0.5rem;
+  height: 88px;
+  padding: 0.65rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-top: 2px dashed rgba(43, 26, 51, 0.2);
+  background: var(--white);
+  scrollbar-width: none;
 }
 
 .pv__thumbs[hidden] {
   display: none;
 }
 
+.pv__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
 .pv__thumb {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100%;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
   padding: 0;
-  border: 0;
-  border-radius: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
   overflow: hidden;
   background: var(--pink-pale);
-  opacity: 0.8;
-  transition: opacity 0.14s ease;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
 .pv__thumb img {
@@ -2330,12 +2338,13 @@ img {
 }
 
 .pv__thumb:hover {
-  opacity: 1;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .pv__thumb.is-active {
   border-color: var(--pink-deep);
-  box-shadow: inset 0 0 0 3px var(--pink-deep);
+  box-shadow: 0 0 0 2px var(--pink-deep);
 }
 
 .pv__info {
@@ -2808,7 +2817,15 @@ img {
   }
 
   .pv__thumbs {
-    height: 66px;
+    height: 74px;
+    padding: 0.45rem;
+    gap: 0.45rem;
+  }
+
+  .pv__thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
   }
 
   .pv__info {
